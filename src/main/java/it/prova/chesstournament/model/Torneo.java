@@ -40,6 +40,30 @@ public class Torneo {
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "torneo")
     private Set<Utente> partecipanti;
 
+    public Torneo() {
+    }
+
+    public Torneo(Long id, String denominazione, LocalDate dataCreazione, StatoTorneo statoTorneo, Integer eloMinimo, Double quotaIscrizione, Integer maxGiocatori, Utente utenteCreazione) {
+        this.id = id;
+        this.denominazione = denominazione;
+        this.dataCreazione = dataCreazione;
+        this.statoTorneo = statoTorneo;
+        this.eloMinimo = eloMinimo;
+        this.quotaIscrizione = quotaIscrizione;
+        this.maxGiocatori = maxGiocatori;
+        this.utenteCreazione = utenteCreazione;
+    }
+
+    public Torneo(Long id, String denominazione, LocalDate dataCreazione, StatoTorneo statoTorneo, Integer eloMinimo, Double quotaIscrizione, Integer maxGiocatori) {
+        this.id = id;
+        this.denominazione = denominazione;
+        this.dataCreazione = dataCreazione;
+        this.statoTorneo = statoTorneo;
+        this.eloMinimo = eloMinimo;
+        this.quotaIscrizione = quotaIscrizione;
+        this.maxGiocatori = maxGiocatori;
+    }
+
     public Long getId() {
         return id;
     }
@@ -48,11 +72,11 @@ public class Torneo {
         this.id = id;
     }
 
-    public String getDemominazione() {
+    public String getDenominazione() {
         return denominazione;
     }
 
-    public void setDemominazione(String demominazione) {
+    public void setDenominazione(String demominazione) {
         this.denominazione = demominazione;
     }
 

@@ -46,6 +46,18 @@ public class Utente {
 	public Utente() {
 	}
 
+	public Utente(Long id, String username, String password, String nome, String cognome, LocalDate dataRegistrazione, Integer eloRating, Double montePremi, StatoUtente stato) {
+		this.id = id;
+		this.username = username;
+		this.password = password;
+		this.nome = nome;
+		this.cognome = cognome;
+		this.dataRegistrazione = dataRegistrazione;
+		this.eloRating = eloRating;
+		this.montePremi = montePremi;
+		this.stato = stato;
+	}
+
 	public Long getId() {
 		return id;
 	}
@@ -150,4 +162,11 @@ public class Utente {
 		this.torneo = torneo;
 	}
 
+	public Set<Torneo> getTorneiCreati() {
+		return torneiCreati;
+	}
+
+	public void setTorneiCreati(Set<Torneo> torneiCreati) {
+		this.torneiCreati = torneiCreati;
+	}
 }
