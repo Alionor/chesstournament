@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import it.prova.chesstournament.model.Ruolo;
 import it.prova.chesstournament.model.StatoUtente;
 import it.prova.chesstournament.model.Utente;
-import jakarta.persistence.Column;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
