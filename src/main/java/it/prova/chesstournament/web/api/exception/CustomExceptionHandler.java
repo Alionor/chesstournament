@@ -72,4 +72,16 @@ public class CustomExceptionHandler  {
 		return new ResponseEntity<>(body, HttpStatus.UNPROCESSABLE_ENTITY);
 	}
 
+	@ExceptionHandler(UsernameAlreadyExistsException.class)
+	public ResponseEntity<Object> handleUsernameAlreadyExistsException(UsernameAlreadyExistsException ex,
+			WebRequest request) {
+
+		Map<String, Object> body = new LinkedHashMap<>();
+		body.put("timestamp", LocalDateTime.now());
+		body.put("message", ex.getMessage());
+		body.put("status", HttpStatus.CONFLICT);
+
+		return new ResponseEntity<>(body, HttpStatus.CONFLICT);
+	}
+
 }

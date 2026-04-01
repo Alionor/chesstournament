@@ -1,5 +1,6 @@
 package it.prova.chesstournament.security;
 
+import it.prova.chesstournament.model.Ruolo;
 import it.prova.chesstournament.model.Utente;
 import it.prova.chesstournament.repository.utente.UtenteRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,7 +15,7 @@ public class SecurityUtil {
     private UtenteRepository utenteRepository;
 
     /**
-     * Restituisce true se l'utente autenticato ha ruolo ADMIN
+     * Restituisce true se l'utente autenticato ha ruolo ADMIN o ORGANISER
      */
     public boolean isAdmin() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -22,7 +23,16 @@ public class SecurityUtil {
         if (authentication == null) return false;
 
         return authentication.getAuthorities().stream()
-                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+                .anyMatch(a -> a.getAuthority().equals(Ruolo.ROLE_ADMIN));
+    }
+
+    public boolean isOrganiser() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication == null) return false;
+
+        return authentication.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals(Ruolo.ROLE_ORGANIZER));
     }
 
     /**

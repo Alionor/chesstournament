@@ -9,9 +9,11 @@ import org.springframework.data.repository.CrudRepository;
 import java.util.Optional;
 
 public interface UtenteRepository extends CrudRepository<Utente, Long> {
-	
+
 	@EntityGraph(attributePaths = { "ruoli" })
 	Optional<Utente> findByUsername(String username);
+
+	boolean existsByUsername(String username);
 	
 	@Query("from Utente u left join fetch u.ruoli where u.id = ?1")
 	Optional<Utente> findByIdConRuoli(Long id);
@@ -21,4 +23,6 @@ public interface UtenteRepository extends CrudRepository<Utente, Long> {
 	//caricamento eager, ovviamente si può fare anche con jpql
 	@EntityGraph(attributePaths = { "ruoli" })
 	Utente findByUsernameAndPasswordAndStato(String username,String password, StatoUtente stato);
+
+
 }

@@ -1,65 +1,179 @@
 package it.prova.chesstournament.security.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import it.prova.chesstournament.dto.TorneoDTO;
+import it.prova.chesstournament.dto.UtenteDTO;
+import it.prova.chesstournament.model.Ruolo;
+import it.prova.chesstournament.model.StatoUtente;
+import it.prova.chesstournament.model.Utente;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
+import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 public class UtenteInfoJWTResponseDTO {
 
-	private String nome;
-	private String cognome;
-	private String type = "Bearer";
-	private String username;
-	private String email;
-	private List<String> roles;
+    private String type = "Bearer";
 
-	public UtenteInfoJWTResponseDTO(String nome, String cognome, String username, String email, List<String> roles) {
-		this.nome = nome;
-		this.cognome = cognome;
-		this.username = username;
-		this.email = email;
-		this.roles = roles;
-	}
+    @NotBlank(message = "{username.notblank}")
+    @Size(min = 3, max = 15, message = "Il valore inserito '${validatedValue}' deve essere lungo tra {min} e {max} caratteri")
+    private String username;
 
-	public String getTokenType() {
-		return type;
-	}
+    @NotBlank(message = "{nome.notblank}")
+    private String nome;
 
-	public void setTokenType(String tokenType) {
-		this.type = tokenType;
-	}
+    @NotBlank(message = "{cognome.notblank}")
+    private String cognome;
 
-	public String getEmail() {
-		return email;
-	}
+    @NotNull(message = "{dataregistrazione.notnull}")
+    private LocalDate dataRegistrazione;
 
-	public void setEmail(String email) {
-		this.email = email;
-	}
+    private StatoUtente stato;
 
-	public String getUsername() {
-		return username;
-	}
+    private Integer eloRating = 0;
 
-	public void setUsername(String username) {
-		this.username = username;
-	}
+    private Double montePremi;
 
-	public List<String> getRoles() {
-		return roles;
-	}
+    private Long[] ruoliIds;
 
-	public String getNome() {
-		return nome;
-	}
+    @JsonIgnoreProperties(value = {"utenteCreazione"})
+    private Set<TorneoDTO> torneiCreati = new HashSet<>();
+    @JsonIgnoreProperties(value = {"partecipanti"})
+    private TorneoDTO torneo;
 
-	public void setNome(String nome) {
-		this.nome = nome;
-	}
+    public UtenteInfoJWTResponseDTO() {
+    }
 
-	public String getCognome() {
-		return cognome;
-	}
+    public UtenteInfoJWTResponseDTO(String username, String nome, String cognome, LocalDate dataRegistrazione, Integer eloRating, Double montePremi, StatoUtente stato) {
+        this.username = username;
+        this.nome = nome;
+        this.cognome = cognome;
+        this.dataRegistrazione = dataRegistrazione;
+        this.eloRating = eloRating;
+        this.montePremi = montePremi;
+        this.stato = stato;
+    }
 
-	public void setCognome(String cognome) {
-		this.cognome = cognome;
-	}
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public String getCognome() {
+        return cognome;
+    }
+
+    public void setCognome(String cognome) {
+        this.cognome = cognome;
+    }
+
+    public LocalDate getDataRegistrazione() {
+        return dataRegistrazione;
+    }
+
+    public void setDataRegistrazione(LocalDate dataRegistrazione) {
+        this.dataRegistrazione = dataRegistrazione;
+    }
+
+    public StatoUtente getStato() {
+        return stato;
+    }
+
+    public void setStato(StatoUtente stato) {
+        this.stato = stato;
+    }
+
+    public Integer getEloRating() {
+        return eloRating;
+    }
+
+    public void setEloRating(Integer eloRating) {
+        this.eloRating = eloRating;
+    }
+
+    public Double getMontePremi() {
+        return montePremi;
+    }
+
+    public void setMontePremi(Double montePremi) {
+        this.montePremi = montePremi;
+    }
+
+    public Long[] getRuoliIds() {
+        return ruoliIds;
+    }
+
+    public void setRuoliIds(Long[] ruoliIds) {
+        this.ruoliIds = ruoliIds;
+    }
+
+    public Set<TorneoDTO> getTorneiCreati() {
+        return torneiCreati;
+    }
+
+    public void setTorneiCreati(Set<TorneoDTO> torneiCreati) {
+        this.torneiCreati = torneiCreati;
+    }
+
+    public TorneoDTO getTorneo() {
+        return torneo;
+    }
+
+    public void setTorneo(TorneoDTO torneo) {
+        this.torneo = torneo;
+    }
+
+    public Utente buildModelFromDTO(boolean includiRuoli, boolean includiTorneiCreati, boolean includiTorneo) {
+        Utente result = new Utente(this.username, this.nome, this.cognome,
+                this.dataRegistrazione, this.eloRating, this.montePremi, this.stato);
+        if (includiRuoli && ruoliIds != null)
+            result.setRuoli(Arrays.asList(ruoliIds).stream().map(id -> new Ruolo(id)).collect(Collectors.toSet()));
+        if (includiTorneiCreati && this.torneiCreati != null && !this.torneiCreati.isEmpty())
+            result.setTorneiCreati(torneiCreati.stream().map(torneo -> torneo.buildModelFromDTO(false, false)).collect(Collectors.toSet()));
+        if (includiTorneo && this.torneo != null)
+            result.setTorneo(torneo.buildModelFromDTO(false, false));
+        return result;
+    }
+
+    public static UtenteInfoJWTResponseDTO buildDTOFromModel(Utente utenteModel) {
+        UtenteInfoJWTResponseDTO result = new UtenteInfoJWTResponseDTO(utenteModel.getUsername(), utenteModel.getNome(), utenteModel.getCognome(),
+                utenteModel.getDataRegistrazione(), utenteModel.getEloRating(), utenteModel.getMontePremi(), utenteModel.getStato());
+        if (!utenteModel.getRuoli().isEmpty())
+            result.ruoliIds = utenteModel.getRuoli().stream().map(r -> r.getId()).collect(Collectors.toList())
+                    .toArray(new Long[]{});
+        if (!utenteModel.getTorneiCreati().isEmpty())
+            result.setTorneiCreati(TorneoDTO.createSetDTOFromSet(utenteModel.getTorneiCreati()));
+        if (utenteModel.getTorneo() != null)
+            result.setTorneo(TorneoDTO.buildDTOFromModel(utenteModel.getTorneo()));
+        return result;
+    }
+
+    public static Set<UtenteInfoJWTResponseDTO> createSetDTOFromSet(Set<Utente> utenteSet) {
+        Set<UtenteInfoJWTResponseDTO> result = new HashSet<>();
+        utenteSet.stream().forEach(utente -> {
+            UtenteInfoJWTResponseDTO utenteDto = buildDTOFromModel(utente);
+            result.add(utenteDto);
+        });
+        return result;
+    }
+
+
 }

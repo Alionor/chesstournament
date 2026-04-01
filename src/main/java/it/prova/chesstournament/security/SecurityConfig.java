@@ -44,13 +44,11 @@ public class SecurityConfig  {
 				// Configure endpoint authorization
 				.authorizeHttpRequests(auth -> auth
 						// Public endpoints
-						.requestMatchers("/api/auth/login").permitAll()
-						.requestMatchers("/api/auth/register").permitAll()
+						.requestMatchers("/api/auth/**").permitAll()
 
 						// Role-based endpoints
-						.requestMatchers("/api/utente/userInfo").authenticated()
-						.requestMatchers("/api/admin/**").hasRole("ADMIN")
-						.requestMatchers("/api/**").hasAnyRole("ADMIN", "CLASSIC_USER")
+						.requestMatchers("/api/play/userInfo").authenticated()
+						.requestMatchers("/api/**").hasAnyRole("ADMIN")
 
 						// All other endpoints require authentication
 						.anyRequest().authenticated()

@@ -1,6 +1,7 @@
 package it.prova.chesstournament.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import it.prova.chesstournament.model.Ruolo;
 import it.prova.chesstournament.model.StatoUtente;
 import it.prova.chesstournament.model.Utente;
@@ -12,6 +13,7 @@ import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
 
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class UtenteDTO {
 
 	private Long id;
@@ -172,12 +174,12 @@ public class UtenteDTO {
 	public static UtenteDTO buildDTOFromModel(Utente utenteModel) {
 		UtenteDTO result = new UtenteDTO(utenteModel.getId(), utenteModel.getUsername(), utenteModel.getPassword(), utenteModel.getNome(), utenteModel.getCognome(),
 				utenteModel.getDataRegistrazione(), utenteModel.getEloRating(), utenteModel.getMontePremi(), utenteModel.getStato());
-		if (!utenteModel.getRuoli().isEmpty())
+		if (utenteModel.getRuoli() != null && !utenteModel.getRuoli().isEmpty())
 			result.ruoliIds = utenteModel.getRuoli().stream().map(r -> r.getId()).collect(Collectors.toList())
 					.toArray(new Long[] {});
-		if (!utenteModel.getTorneiCreati().isEmpty())
+		if (utenteModel.getTorneiCreati() != null && !utenteModel.getTorneiCreati().isEmpty())
 			result.setTorneiCreati(TorneoDTO.createSetDTOFromSet(utenteModel.getTorneiCreati()));
-		if (utenteModel.getTorneo() != null)
+		if (utenteModel.getTorneo() != null && utenteModel.getTorneo() != null)
 			result.setTorneo(TorneoDTO.buildDTOFromModel(utenteModel.getTorneo()));
 		return result;
 	}
