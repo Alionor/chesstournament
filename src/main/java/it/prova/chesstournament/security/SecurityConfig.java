@@ -47,7 +47,8 @@ public class SecurityConfig  {
 						.requestMatchers("/api/auth/**").permitAll()
 
 						// Role-based endpoints
-						.requestMatchers("/api/play/userInfo").authenticated()
+						.requestMatchers("/api/utente/admin/**").hasRole("ADMIN")
+						.requestMatchers("/api/utente/myProfile/**").authenticated()
 						.requestMatchers("/api/**").hasAnyRole("ADMIN")
 
 						// All other endpoints require authentication

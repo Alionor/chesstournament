@@ -12,15 +12,15 @@ public interface UtenteService {
 
 	public Utente caricaSingoloUtenteConRuoli(Long id);
 
-	public void aggiorna(Utente utenteInstance);
+	public Utente aggiorna(Utente utenteInstance);
 
 	public Utente inserisciNuovo(Utente utenteDaRegistrare);
 
 	public void rimuovi(Long idToRemove);
 
-	void disabilita(Long id);
+	void disabilita(Utente utenteDaRimuovere);
 
-	void abilita(Long id);
+	void abilita(Utente utenteDaRimuovere);
 
 	public Utente findByUsernameAndPassword(String username, String password);
 

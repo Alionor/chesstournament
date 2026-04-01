@@ -58,6 +58,17 @@ public class Utente {
 		this.stato = stato;
 	}
 
+	public Utente(Long id, String username, String nome, String cognome, LocalDate dataRegistrazione, Integer eloRating, Double montePremi, StatoUtente stato) {
+		this.id = id;
+		this.username = username;
+		this.nome = nome;
+		this.cognome = cognome;
+		this.dataRegistrazione = dataRegistrazione;
+		this.eloRating = eloRating;
+		this.montePremi = montePremi;
+		this.stato = stato;
+	}
+
 	public Utente(String username, String password, String nome, String cognome) {
 		this.username = username;
 		this.password = password;

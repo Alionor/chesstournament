@@ -22,10 +22,6 @@ public class UtenteDTO {
 	@Size(min = 3, max = 15, message = "Il valore inserito '${validatedValue}' deve essere lungo tra {min} e {max} caratteri")
 	private String username;
 
-	@NotBlank(message = "{password.notblank}")
-	@Size(min = 8, max = 15, message = "Il valore inserito deve essere lungo tra {min} e {max} caratteri")
-	private String password;
-
 	@NotBlank(message = "{nome.notblank}")
 	private String nome;
 
@@ -51,10 +47,9 @@ public class UtenteDTO {
 	public UtenteDTO() {
 	}
 
-	public UtenteDTO(Long id, String username, String password, String nome, String cognome, LocalDate dataRegistrazione, Integer eloRating, Double montePremi, StatoUtente stato) {
+	public UtenteDTO(Long id, String username, String nome, String cognome, LocalDate dataRegistrazione, Integer eloRating, Double montePremi, StatoUtente stato) {
 		this.id = id;
 		this.username = username;
-		this.password = password;
 		this.nome = nome;
 		this.cognome = cognome;
 		this.dataRegistrazione = dataRegistrazione;
@@ -77,14 +72,6 @@ public class UtenteDTO {
 
 	public void setUsername(String username) {
 		this.username = username;
-	}
-
-	public String getPassword() {
-		return password;
-	}
-
-	public void setPassword(String password) {
-		this.password = password;
 	}
 
 	public String getNome() {
@@ -160,7 +147,7 @@ public class UtenteDTO {
 	}
 
 	public Utente buildModelFromDTO(boolean includiRuoli, boolean includiTorneiCreati, boolean includiTorneo) {
-		Utente result = new Utente(this.id, this.username, this.password, this.nome, this.cognome,
+		Utente result = new Utente(this.id, this.username, this.nome, this.cognome,
 				this.dataRegistrazione, this.eloRating, this.montePremi, this.stato);
 		if (includiRuoli && ruoliIds != null)
 			result.setRuoli(Arrays.asList(ruoliIds).stream().map(id -> new Ruolo(id)).collect(Collectors.toSet()));
@@ -172,7 +159,7 @@ public class UtenteDTO {
 	}
 
 	public static UtenteDTO buildDTOFromModel(Utente utenteModel) {
-		UtenteDTO result = new UtenteDTO(utenteModel.getId(), utenteModel.getUsername(), utenteModel.getPassword(), utenteModel.getNome(), utenteModel.getCognome(),
+		UtenteDTO result = new UtenteDTO(utenteModel.getId(), utenteModel.getUsername(), utenteModel.getNome(), utenteModel.getCognome(),
 				utenteModel.getDataRegistrazione(), utenteModel.getEloRating(), utenteModel.getMontePremi(), utenteModel.getStato());
 		if (utenteModel.getRuoli() != null && !utenteModel.getRuoli().isEmpty())
 			result.ruoliIds = utenteModel.getRuoli().stream().map(r -> r.getId()).collect(Collectors.toList())

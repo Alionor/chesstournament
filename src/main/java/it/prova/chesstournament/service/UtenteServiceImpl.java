@@ -41,11 +41,12 @@ public class UtenteServiceImpl implements UtenteService {
 	}
 
 	@Transactional
-	public void aggiorna(Utente utenteInstance) {
+	public Utente aggiorna(Utente utenteInstance) {
 		Utente utenteReloaded = repository.findById(utenteInstance.getId()).orElse(null);
 		if (utenteReloaded == null)
 			throw new RuntimeException("Elemento non trovato");
-		repository.save(utenteReloaded);
+		utenteInstance.setPassword(utenteReloaded.getPassword());
+		return repository.save(utenteInstance);
 	}
 
 	@Transactional
@@ -69,15 +70,13 @@ public class UtenteServiceImpl implements UtenteService {
 	}
 
 	@Transactional
-	public void disabilita(Long id) {
-		Utente utente = repository.findById(id).orElseThrow(() -> new ObjectNotFoundException("Utente non trovato."));
-		utente.setStato(StatoUtente.DISABILITATO);
+	public void disabilita(Utente utenteDaRimuovere) {
+		utenteDaRimuovere.setStato(StatoUtente.DISABILITATO);
 	}
 
 	@Transactional
-	public void abilita(Long id) {
-		Utente utente = repository.findById(id).orElseThrow(() -> new ObjectNotFoundException("Utente non trovato."));
-		utente.setStato(StatoUtente.ATTIVO);
+	public void abilita(Utente utenteDaRimuovere) {
+		utenteDaRimuovere.setStato(StatoUtente.ATTIVO);
 	}
 
 	public Utente eseguiAccesso(String username, String password) {

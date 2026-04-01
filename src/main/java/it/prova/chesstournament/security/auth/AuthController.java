@@ -6,6 +6,7 @@ import it.prova.chesstournament.model.StatoUtente;
 import it.prova.chesstournament.model.Utente;
 import it.prova.chesstournament.repository.utente.UtenteRepository;
 import it.prova.chesstournament.security.JWTUtil;
+import it.prova.chesstournament.security.dto.RegistrationUtenteDTO;
 import it.prova.chesstournament.security.dto.UtenteAuthDTO;
 import it.prova.chesstournament.service.RuoloService;
 import it.prova.chesstournament.service.UtenteService;
@@ -60,10 +61,10 @@ public class AuthController {
 	}
 
 	@PostMapping("/register")
-	public UtenteDTO registerHandler(@RequestBody UtenteDTO utenteDaRegistrare) {
+	public RegistrationUtenteDTO registerHandler(@RequestBody RegistrationUtenteDTO utenteDaRegistrare) {
 		try {
 			Utente utenteRegistrato = utenteService.inserisciNuovo(utenteDaRegistrare.buildModelFromDTO(true, false, false));
-			return UtenteDTO.buildDTOFromModel(utenteRegistrato);
+			return RegistrationUtenteDTO.buildDTOFromModel(utenteRegistrato);
 		} catch (AuthenticationException authExc) {
 			throw new RuntimeException("Invalid Registration");
 		}
