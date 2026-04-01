@@ -37,4 +37,6 @@ public class UtenteController {
         Utente utenteLoggato = utenteService.findByUsername(username);
         return ResponseEntity.ok(UtenteInfoJWTResponseDTO.buildDTOFromModel(utenteLoggato));
     }
+
+
 }
