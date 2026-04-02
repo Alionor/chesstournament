@@ -1,4 +1,4 @@
-package it.prova.chesstournament.service;
+package it.prova.chesstournament.service.ruolo;
 
 import it.prova.chesstournament.model.Ruolo;
 

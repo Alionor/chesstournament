@@ -1,16 +1,11 @@
 package it.prova.chesstournament.security.auth;
 
-import it.prova.chesstournament.dto.UtenteDTO;
-import it.prova.chesstournament.model.Ruolo;
-import it.prova.chesstournament.model.StatoUtente;
 import it.prova.chesstournament.model.Utente;
-import it.prova.chesstournament.repository.utente.UtenteRepository;
 import it.prova.chesstournament.security.JWTUtil;
 import it.prova.chesstournament.security.dto.RegistrationUtenteDTO;
 import it.prova.chesstournament.security.dto.UtenteAuthDTO;
-import it.prova.chesstournament.service.RuoloService;
-import it.prova.chesstournament.service.UtenteService;
-import it.prova.chesstournament.web.api.exception.UsernameAlreadyExistsException;
+import it.prova.chesstournament.service.ruolo.RuoloService;
+import it.prova.chesstournament.service.utente.UtenteService;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.AuthenticationException;

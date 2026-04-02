@@ -35,14 +35,14 @@ public class TorneoDTO {
     private Integer maxGiocatori;
 
     @JsonIgnoreProperties(value = {"torneiCreati"})
-    private UtenteDTO utenteCreazione;
+    private UtenteDTONoTorneo utenteCreazione;
     @JsonIgnoreProperties(value = {"torneo"})
-    private Set<UtenteDTO> partecipanti = new HashSet<>();
+    private Set<UtenteDTONoTorneo> partecipanti = new HashSet<>();
 
     public TorneoDTO() {
     }
 
-    public TorneoDTO(Long id, String denominazione, LocalDate dataCreazione, StatoTorneo statoTorneo, Integer eloMinimo, Double quotaIscrizione, Integer maxGiocatori, UtenteDTO utenteCreazione) {
+    public TorneoDTO(Long id, String denominazione, LocalDate dataCreazione, StatoTorneo statoTorneo, Integer eloMinimo, Double quotaIscrizione, Integer maxGiocatori) {
         this.id = id;
         this.denominazione = denominazione;
         this.dataCreazione = dataCreazione;
@@ -50,7 +50,6 @@ public class TorneoDTO {
         this.eloMinimo = eloMinimo;
         this.quotaIscrizione = quotaIscrizione;
         this.maxGiocatori = maxGiocatori;
-        this.utenteCreazione = utenteCreazione;
     }
 
     public Long getId() {
@@ -109,29 +108,29 @@ public class TorneoDTO {
         this.maxGiocatori = maxGiocatori;
     }
 
-    public UtenteDTO getUtenteCreazione() {
+    public UtenteDTONoTorneo getUtenteCreazione() {
         return utenteCreazione;
     }
 
-    public void setUtenteCreazione(UtenteDTO utenteCreazione) {
+    public void setUtenteCreazione(UtenteDTONoTorneo utenteCreazione) {
         this.utenteCreazione = utenteCreazione;
     }
 
-    public Set<UtenteDTO> getPartecipanti() {
+    public Set<UtenteDTONoTorneo> getPartecipanti() {
         return partecipanti;
     }
 
-    public void setPartecipanti(Set<UtenteDTO> partecipanti) {
+    public void setPartecipanti(Set<UtenteDTONoTorneo> partecipanti) {
         this.partecipanti = partecipanti;
     }
 
     public static TorneoDTO buildDTOFromModel(Torneo torneoModel) {
         TorneoDTO result = new TorneoDTO(torneoModel.getId(), torneoModel.getDenominazione(), torneoModel.getDataCreazione(),
-                torneoModel.getStatoTorneo(), torneoModel.getEloMinimo(), torneoModel.getQuotaIscrizione(), torneoModel.getMaxGiocatori(),
-                UtenteDTO.buildDTOFromModel(torneoModel.getUtenteCreazione()));
-        if (!torneoModel.getPartecipanti().isEmpty())
+                torneoModel.getStatoTorneo(), torneoModel.getEloMinimo(), torneoModel.getQuotaIscrizione(), torneoModel.getMaxGiocatori());
+        if (torneoModel.getUtenteCreazione() != null) UtenteDTONoTorneo.buildDTOFromModel(torneoModel.getUtenteCreazione());
+        if (torneoModel.getPartecipanti() != null && !torneoModel.getPartecipanti().isEmpty())
             result.setPartecipanti(torneoModel.getPartecipanti().stream()
-                    .map(utente -> UtenteDTO.buildDTOFromModel(utente))
+                    .map(utente -> UtenteDTONoTorneo.buildDTOFromModel(utente))
                     .collect(Collectors.toSet()));
         return result;
     }
@@ -153,7 +152,7 @@ public class TorneoDTO {
         }
         if (includePartecipanti && this.partecipanti != null && !this.partecipanti.isEmpty())
         result.setPartecipanti(this.partecipanti.stream()
-                .map(utente -> utente.buildModelFromDTO(false, false, false))
+                .map(utente -> utente.buildModelFromDTO(false))
                 .collect(Collectors.toSet()));
         return result;
     }

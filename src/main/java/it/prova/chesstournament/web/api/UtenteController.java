@@ -4,7 +4,7 @@ import it.prova.chesstournament.dto.UtenteDTO;
 import it.prova.chesstournament.model.Utente;
 import it.prova.chesstournament.security.SecurityUtil;
 import it.prova.chesstournament.security.dto.UtenteInfoJWTResponseDTO;
-import it.prova.chesstournament.service.UtenteService;
+import it.prova.chesstournament.service.utente.UtenteService;
 import it.prova.chesstournament.web.api.exception.IdNotNullForInsertException;
 import it.prova.chesstournament.web.api.exception.ObjectNotFoundException;
 import jakarta.validation.Valid;

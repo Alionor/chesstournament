@@ -1,4 +1,4 @@
-package it.prova.chesstournament.service;
+package it.prova.chesstournament.service.utente;
 
 import it.prova.chesstournament.model.Utente;
 

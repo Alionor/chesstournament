@@ -6,6 +6,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
@@ -50,19 +51,7 @@ public class CustomExceptionHandler  {
 
 	@ExceptionHandler(IdNotNullForInsertException.class)
 	public ResponseEntity<Object> handleIdNotNullForInsertException(IdNotNullForInsertException ex,
-			WebRequest request) {
-
-		Map<String, Object> body = new LinkedHashMap<>();
-		body.put("timestamp", LocalDateTime.now());
-		body.put("message", ex.getMessage());
-		body.put("status", HttpStatus.UNPROCESSABLE_ENTITY);
-
-		return new ResponseEntity<>(body, HttpStatus.UNPROCESSABLE_ENTITY);
-	}
-
-	@ExceptionHandler(IdUserNotNullForAgendaInsertByAdmin.class)
-	public ResponseEntity<Object> handleIdUserNotNullForAgendaInsertByAdmin(IdUserNotNullForAgendaInsertByAdmin ex,
-			WebRequest request) {
+														   WebRequest request) {
 
 		Map<String, Object> body = new LinkedHashMap<>();
 		body.put("timestamp", LocalDateTime.now());
@@ -82,6 +71,66 @@ public class CustomExceptionHandler  {
 		body.put("status", HttpStatus.CONFLICT);
 
 		return new ResponseEntity<>(body, HttpStatus.CONFLICT);
+	}
+
+	@ExceptionHandler(TorneoAlreadyExistsException.class)
+	public ResponseEntity<Object> handleTorneoAlreadyExistsException(TorneoAlreadyExistsException ex,
+			WebRequest request) {
+
+		Map<String, Object> body = new LinkedHashMap<>();
+		body.put("timestamp", LocalDateTime.now());
+		body.put("message", ex.getMessage());
+		body.put("status", HttpStatus.CONFLICT);
+
+		return new ResponseEntity<>(body, HttpStatus.CONFLICT);
+	}
+
+	@ExceptionHandler(DeleteNotAllowedException.class)
+	public ResponseEntity<Object> handleDeleteNotAllowedException(DeleteNotAllowedException ex,
+			WebRequest request) {
+
+		Map<String, Object> body = new LinkedHashMap<>();
+		body.put("timestamp", LocalDateTime.now());
+		body.put("message", ex.getMessage());
+		body.put("status", HttpStatus.METHOD_NOT_ALLOWED);
+
+		return new ResponseEntity<>(body, HttpStatus.METHOD_NOT_ALLOWED);
+	}
+
+	@ExceptionHandler(UpdateNotAllowedException.class)
+	public ResponseEntity<Object> handleUpdateNotAllowedException(UpdateNotAllowedException ex,
+			WebRequest request) {
+
+		Map<String, Object> body = new LinkedHashMap<>();
+		body.put("timestamp", LocalDateTime.now());
+		body.put("message", ex.getMessage());
+		body.put("status", HttpStatus.METHOD_NOT_ALLOWED);
+
+		return new ResponseEntity<>(body, HttpStatus.METHOD_NOT_ALLOWED);
+	}
+
+	@ExceptionHandler(RoleException.class)
+	public ResponseEntity<Object> handleRoleException(RoleException ex,
+			WebRequest request) {
+
+		Map<String, Object> body = new LinkedHashMap<>();
+		body.put("timestamp", LocalDateTime.now());
+		body.put("message", ex.getMessage());
+		body.put("status", HttpStatus.CONFLICT);
+
+		return new ResponseEntity<>(body, HttpStatus.CONFLICT);
+	}
+
+	@ExceptionHandler(NoResourceFoundException.class)
+	public ResponseEntity<Object> handleNoResourceFoundException(NoResourceFoundException ex,
+			WebRequest request) {
+
+		Map<String, Object> body = new LinkedHashMap<>();
+		body.put("timestamp", LocalDateTime.now());
+		body.put("message", ex.getMessage());
+		body.put("status", HttpStatus.NOT_FOUND);
+
+		return new ResponseEntity<>(body, HttpStatus.NOT_FOUND);
 	}
 
 }

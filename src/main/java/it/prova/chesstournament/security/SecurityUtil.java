@@ -35,6 +35,15 @@ public class SecurityUtil {
                 .anyMatch(a -> a.getAuthority().equals(Ruolo.ROLE_ORGANIZER));
     }
 
+    public boolean isPlayer() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication == null) return false;
+
+        return authentication.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals(Ruolo.ROLE_PLAYER));
+    }
+
     /**
      * Restituisce lo username dell'utente autenticato
      */

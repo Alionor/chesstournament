@@ -1,10 +1,10 @@
-package it.prova.chesstournament.service;
+package it.prova.chesstournament.service.utente;
 
 import it.prova.chesstournament.model.Ruolo;
 import it.prova.chesstournament.model.StatoUtente;
 import it.prova.chesstournament.model.Utente;
 import it.prova.chesstournament.repository.utente.UtenteRepository;
-import it.prova.chesstournament.web.api.exception.ObjectNotFoundException;
+import it.prova.chesstournament.service.ruolo.RuoloService;
 import it.prova.chesstournament.web.api.exception.UsernameAlreadyExistsException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;

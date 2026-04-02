@@ -20,7 +20,7 @@ public class Torneo {
     private Long id;
     @Column(name = "denominazione", nullable = false)
     private String denominazione;
-    @Column(name = "dataCreazione")
+    @Column(name = "datacreazione")
     private LocalDate dataCreazione = LocalDate.now();
     @Column(name = "stato")
     private StatoTorneo statoTorneo;
@@ -30,7 +30,7 @@ public class Torneo {
     @Check(constraints = "quotaiscrizione >= 0")
     @Column(name = "quotaiscrizione")
     private Double quotaIscrizione;
-    @Check(constraints = "quotaiscrizione >= 2")
+    @Check(constraints = "maxgiocatori >= 2")
     @Column(name = "maxgiocatori")
     private Integer maxGiocatori;
 

@@ -1,5 +1,6 @@
 package it.prova.chesstournament.security;
 
+import jakarta.servlet.DispatcherType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -43,13 +44,15 @@ public class SecurityConfig  {
 
 				// Configure endpoint authorization
 				.authorizeHttpRequests(auth -> auth
+						.dispatcherTypeMatchers(DispatcherType.ERROR, DispatcherType.FORWARD).permitAll()
 						// Public endpoints
 						.requestMatchers("/api/auth/**").permitAll()
 
 						// Role-based endpoints
 						.requestMatchers("/api/utente/admin/**").hasRole("ADMIN")
 						.requestMatchers("/api/utente/myProfile/**").authenticated()
-						.requestMatchers("/api/**").hasAnyRole("ADMIN")
+						.requestMatchers("/api/tornei/player/**").authenticated()
+						.requestMatchers("/api/tornei/**").hasAnyRole("ADMIN", "ORGANIZER")
 
 						// All other endpoints require authentication
 						.anyRequest().authenticated()
