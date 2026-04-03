@@ -1,9 +1,6 @@
 package it.prova.chesstournament.web.api;
 
-import it.prova.chesstournament.dto.TorneoDTO;
-import it.prova.chesstournament.dto.UtenteDTO;
-import it.prova.chesstournament.dto.UtenteImportoDTO;
-import it.prova.chesstournament.dto.UtenteIscrittoDTO;
+import it.prova.chesstournament.dto.*;
 import it.prova.chesstournament.model.Torneo;
 import it.prova.chesstournament.model.Utente;
 import it.prova.chesstournament.security.SecurityUtil;
@@ -107,6 +104,11 @@ public class TorneoController {
     @PostMapping("/play/iscriviti/{idTorneo}")
     public UtenteIscrittoDTO iscrizioneTorneo(@PathVariable Long idTorneo) {
         return torneoService.iscrizione(idTorneo);
+    }
+
+    @PostMapping("/play/gioca/{idTorneo}")
+    public DeltaMontepremiDTO giocaTorneo(@PathVariable Long idTorneo) {
+        return torneoService.giocaPartita(idTorneo);
     }
 
 

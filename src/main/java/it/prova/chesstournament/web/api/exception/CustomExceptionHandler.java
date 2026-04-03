@@ -195,4 +195,28 @@ public class CustomExceptionHandler  {
 		return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
 	}
 
+	@ExceptionHandler(NotInTheSameTournamentException.class)
+	public ResponseEntity<Object> handleNotInTheSameTournamentException(NotInTheSameTournamentException ex,
+																   WebRequest request) {
+
+		Map<String, Object> body = new LinkedHashMap<>();
+		body.put("timestamp", LocalDateTime.now());
+		body.put("message", ex.getMessage());
+		body.put("status", HttpStatus.CONFLICT);
+
+		return new ResponseEntity<>(body, HttpStatus.CONFLICT);
+	}
+
+	@ExceptionHandler(InsufficientCreditException.class)
+	public ResponseEntity<Object> handleInsufficientCreditException(InsufficientCreditException ex,
+																   WebRequest request) {
+
+		Map<String, Object> body = new LinkedHashMap<>();
+		body.put("timestamp", LocalDateTime.now());
+		body.put("message", ex.getMessage());
+		body.put("status", HttpStatus.BAD_REQUEST);
+
+		return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+	}
+
 }

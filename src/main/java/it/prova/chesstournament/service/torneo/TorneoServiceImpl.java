@@ -1,5 +1,6 @@
 package it.prova.chesstournament.service.torneo;
 
+import it.prova.chesstournament.dto.DeltaMontepremiDTO;
 import it.prova.chesstournament.dto.TorneoDTO;
 import it.prova.chesstournament.dto.UtenteImportoDTO;
 import it.prova.chesstournament.dto.UtenteIscrittoDTO;
@@ -107,7 +108,7 @@ public class TorneoServiceImpl implements TorneoService {
         Utente utente = utenteService.findByUsername(username);
         if (utente == null) throw new ObjectNotFoundException("Utente non trovato.");
         Torneo torneo = torneoRepository.findTorneoAttivo(utente);
-        if (torneo == null ) throw new NoContentException("Non sei iscritto ad alcun torneo attivo.");
+        if (torneo == null) throw new NoContentException("Non sei iscritto ad alcun torneo attivo.");
         return torneo;
     }
 
@@ -140,11 +141,43 @@ public class TorneoServiceImpl implements TorneoService {
             throw new AlreadySignedInException("Non puoi iscriverti a un torneo se sei già iscritto a un torneo non concluso.");
         if (curr.getMontePremi() != null && curr.getMontePremi() < torneo.getQuotaIscrizione())
             throw new YoureTooPoorException("Non puoi iscriverti a un torneo se il tuo montepremi è minore della quota di iscrizione del torneo.");
-        if (curr.getEloRating()!= null && curr.getEloRating() < torneo.getEloMinimo())
+        if (curr.getEloRating() != null && curr.getEloRating() < torneo.getEloMinimo())
             throw new YoureTooDumbException("Non puoi iscriverti a un torneo se il tuo elo rating è minore dell'elo minimo del torneo.");
         curr.setTorneo(torneo);
         UtenteIscrittoDTO nuovoIscritto = new UtenteIscrittoDTO(TorneoDTO.buildDTOFromModel(torneo), username, curr.getEloRating(), curr.getMontePremi());
         return nuovoIscritto;
+    }
+
+    private DeltaMontepremiDTO simulazionePartita(Double montePremi, Integer eloRating) {
+        double esito = Math.random();
+        // 0.00 - 0.33 => sconfitta
+        // 0.33 - 0.66 => patta
+        // 0.66 - 1.00 => vittoria
+        int somma = (int) (Math.random() * 500);
+        int delta;
+        if (esito < 0.33) {
+            delta = -somma; // sconfitta
+        } else if (esito < 0.66) {
+            delta = 0; // patta
+        } else {
+            delta = somma; // vittoria
+        }
+        montePremi = montePremi + delta;
+        eloRating = eloRating + 5; // incremento fisso ad ogni partita
+        DeltaMontepremiDTO result = new DeltaMontepremiDTO(delta, montePremi, eloRating);
+        return result;
+    }
+
+    @Transactional
+    public DeltaMontepremiDTO giocaPartita(Long id) {
+        if (getLastTorneoAttivo().getId() != id)
+            throw new NotInTheSameTournamentException("Il torneo a cui stai partecipando non contiene questa partita.");
+        String username = securityUtil.getCurrentUsername();
+        Utente curr = utenteRepository.findByUsername(username).orElseThrow(() -> new ObjectNotFoundException("Utente non trovato."));
+        if (curr.getMontePremi() < 0) throw new InsufficientCreditException("Credito insufficiente.");
+        DeltaMontepremiDTO result = simulazionePartita(curr.getMontePremi(), curr.getEloRating());
+        curr.setEloRating(result.getEloRating());
+        return result;
     }
 
 

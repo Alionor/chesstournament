@@ -1,5 +1,6 @@
 package it.prova.chesstournament.service.torneo;
 
+import it.prova.chesstournament.dto.DeltaMontepremiDTO;
 import it.prova.chesstournament.dto.UtenteImportoDTO;
 import it.prova.chesstournament.dto.UtenteIscrittoDTO;
 import it.prova.chesstournament.model.Torneo;
@@ -32,5 +33,7 @@ public interface TorneoService {
     List<Torneo> listaTorneiPerDenominazione(String denominazione);
 
     UtenteIscrittoDTO iscrizione(Long id);
+
+    public DeltaMontepremiDTO giocaPartita(Long id);
 
     }
