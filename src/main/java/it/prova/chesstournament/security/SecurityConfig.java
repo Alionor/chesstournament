@@ -51,7 +51,7 @@ public class SecurityConfig  {
 						// Role-based endpoints
 						.requestMatchers("/api/utente/admin/**").hasRole("ADMIN")
 						.requestMatchers("/api/utente/myProfile/**").authenticated()
-						.requestMatchers("/api/tornei/player/**").authenticated()
+						.requestMatchers("/api/tornei/play/**").authenticated()
 						.requestMatchers("/api/tornei/**").hasAnyRole("ADMIN", "ORGANIZER")
 
 						// All other endpoints require authentication

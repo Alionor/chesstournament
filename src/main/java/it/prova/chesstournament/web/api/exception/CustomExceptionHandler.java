@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
+import javax.naming.NotContextException;
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -24,6 +25,7 @@ public class CustomExceptionHandler  {
 
 		Map<String, Object> body = new LinkedHashMap<>();
 		body.put("timestamp", LocalDateTime.now());
+		body.put("message", ex.getMessage());
 		body.put("status", HttpStatus.BAD_REQUEST.value());
 
 		// Get all errors
@@ -131,6 +133,66 @@ public class CustomExceptionHandler  {
 		body.put("status", HttpStatus.NOT_FOUND);
 
 		return new ResponseEntity<>(body, HttpStatus.NOT_FOUND);
+	}
+
+	@ExceptionHandler(SentValueNotValidException.class)
+	public ResponseEntity<Object> handleSentValueNotValidException(SentValueNotValidException ex,
+																   WebRequest request) {
+
+		Map<String, Object> body = new LinkedHashMap<>();
+		body.put("timestamp", LocalDateTime.now());
+		body.put("message", ex.getMessage());
+		body.put("status", HttpStatus.BAD_REQUEST);
+
+		return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+	}
+
+	@ExceptionHandler(NoContentException.class)
+	public ResponseEntity<Object> handleNoContentException(NoContentException ex,
+																   WebRequest request) {
+
+		Map<String, Object> body = new LinkedHashMap<>();
+		body.put("timestamp", LocalDateTime.now());
+		body.put("message", ex.getMessage());
+		body.put("status", HttpStatus.NO_CONTENT);
+
+		return new ResponseEntity<>(body, HttpStatus.NO_CONTENT);
+	}
+
+	@ExceptionHandler(AlreadySignedInException.class)
+	public ResponseEntity<Object> handleAlreadySignedInException(AlreadySignedInException ex,
+																   WebRequest request) {
+
+		Map<String, Object> body = new LinkedHashMap<>();
+		body.put("timestamp", LocalDateTime.now());
+		body.put("message", ex.getMessage());
+		body.put("status", HttpStatus.CONFLICT);
+
+		return new ResponseEntity<>(body, HttpStatus.CONFLICT);
+	}
+
+	@ExceptionHandler(YoureTooPoorException.class)
+	public ResponseEntity<Object> handleYoureTooPoorException(YoureTooPoorException ex,
+																   WebRequest request) {
+
+		Map<String, Object> body = new LinkedHashMap<>();
+		body.put("timestamp", LocalDateTime.now());
+		body.put("message", ex.getMessage());
+		body.put("status", HttpStatus.BAD_REQUEST);
+
+		return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+	}
+
+	@ExceptionHandler(YoureTooDumbException.class)
+	public ResponseEntity<Object> handleYoureTooDumbException(YoureTooDumbException ex,
+																   WebRequest request) {
+
+		Map<String, Object> body = new LinkedHashMap<>();
+		body.put("timestamp", LocalDateTime.now());
+		body.put("message", ex.getMessage());
+		body.put("status", HttpStatus.BAD_REQUEST);
+
+		return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
 	}
 
 }

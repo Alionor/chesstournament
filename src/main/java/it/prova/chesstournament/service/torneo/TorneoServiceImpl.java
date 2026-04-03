@@ -1,13 +1,20 @@
 package it.prova.chesstournament.service.torneo;
 
+import it.prova.chesstournament.dto.TorneoDTO;
+import it.prova.chesstournament.dto.UtenteImportoDTO;
+import it.prova.chesstournament.dto.UtenteIscrittoDTO;
 import it.prova.chesstournament.model.*;
 import it.prova.chesstournament.repository.torneo.TorneoRepository;
 import it.prova.chesstournament.repository.utente.UtenteRepository;
 import it.prova.chesstournament.security.SecurityUtil;
+import it.prova.chesstournament.service.utente.UtenteService;
+import it.prova.chesstournament.service.utente.UtenteServiceImpl;
 import it.prova.chesstournament.web.api.exception.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.RequestBody;
 
+import javax.naming.NotContextException;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -15,14 +22,17 @@ import java.util.List;
 public class TorneoServiceImpl implements TorneoService {
 
     final private UtenteRepository utenteRepository;
+    final private UtenteService utenteService;
     final private TorneoRepository torneoRepository;
     final private SecurityUtil securityUtil;
 
-    public TorneoServiceImpl(UtenteRepository utenteRepository, TorneoRepository torneoRepository, SecurityUtil securityUtil) {
+    public TorneoServiceImpl(UtenteRepository utenteRepository, UtenteService utenteService, TorneoRepository torneoRepository, SecurityUtil securityUtil) {
         this.utenteRepository = utenteRepository;
+        this.utenteService = utenteService;
         this.torneoRepository = torneoRepository;
         this.securityUtil = securityUtil;
     }
+
 
     public List<Torneo> listAll() {
         return (List<Torneo>) torneoRepository.findAll();
@@ -76,5 +86,67 @@ public class TorneoServiceImpl implements TorneoService {
     public boolean existsTorneoByDescrizioneAndEloMinimo(String denominazione, Integer eloMinimo) {
         return torneoRepository.existsByDenominazioneAndEloMinimo(denominazione, eloMinimo);
     }
+
+    @Transactional
+    public UtenteImportoDTO calcolaMontePremi(Double importo) {
+        String username = securityUtil.getCurrentUsername();
+        Utente utente = utenteService.findByUsername(username);
+        if (utente == null) throw new ObjectNotFoundException("Utente non trovato.");
+        Double sommaImporto = utente.getMontePremi() + importo;
+        utente.setMontePremi(sommaImporto);
+        UtenteImportoDTO utenteNuovoImporto = new UtenteImportoDTO();
+        utenteNuovoImporto.setNome(utente.getNome());
+        utenteNuovoImporto.setCognome(utente.getCognome());
+        utenteNuovoImporto.setUsername(utente.getUsername());
+        utenteNuovoImporto.setMontePremi(sommaImporto);
+        return utenteNuovoImporto;
+    }
+
+    public Torneo getLastTorneoAttivo() {
+        String username = securityUtil.getCurrentUsername();
+        Utente utente = utenteService.findByUsername(username);
+        if (utente == null) throw new ObjectNotFoundException("Utente non trovato.");
+        Torneo torneo = torneoRepository.findTorneoAttivo(utente);
+        if (torneo == null ) throw new NoContentException("Non sei iscritto ad alcun torneo attivo.");
+        return torneo;
+    }
+
+    @Transactional
+    public void disiscrizioneDaTorneo() {
+        String username = securityUtil.getCurrentUsername();
+        Long id = securityUtil.getCurrentUserId();
+        Torneo torneo = getLastTorneoAttivo();
+        Utente utente = utenteService.findByUsername(username);
+        utente.setTorneo(null);
+        torneo.getPartecipanti().removeIf(partecipante -> partecipante.getId().equals(id));
+    }
+
+    public List<Torneo> listaTorneiPerDenominazione(String denominazione) {
+        String username = securityUtil.getCurrentUsername();
+        Utente curr = utenteRepository.findByUsername(username).orElseThrow(() -> new ObjectNotFoundException("Utente non trovato."));
+        Integer eloRating = curr.getEloRating();
+        Torneo torneo = new Torneo();
+        torneo.setDenominazione(denominazione);
+        torneo.setEloMinimo(eloRating);
+        return torneoRepository.findByExample(torneo);
+    }
+
+    @Transactional
+    public UtenteIscrittoDTO iscrizione(Long id) {
+        Torneo torneo = torneoRepository.findById(id).orElseThrow(() -> new ObjectNotFoundException("Torneo non trovato."));
+        String username = securityUtil.getCurrentUsername();
+        Utente curr = utenteRepository.findByUsernameEager(username).orElseThrow(() -> new ObjectNotFoundException("Utente non trovato."));
+        if (curr.getTorneo() != null && !curr.getTorneo().getStatoTorneo().equals(StatoTorneo.CONCLUSO))
+            throw new AlreadySignedInException("Non puoi iscriverti a un torneo se sei già iscritto a un torneo non concluso.");
+        if (curr.getMontePremi() != null && curr.getMontePremi() < torneo.getQuotaIscrizione())
+            throw new YoureTooPoorException("Non puoi iscriverti a un torneo se il tuo montepremi è minore della quota di iscrizione del torneo.");
+        if (curr.getEloRating()!= null && curr.getEloRating() < torneo.getEloMinimo())
+            throw new YoureTooDumbException("Non puoi iscriverti a un torneo se il tuo elo rating è minore dell'elo minimo del torneo.");
+        curr.setTorneo(torneo);
+        UtenteIscrittoDTO nuovoIscritto = new UtenteIscrittoDTO(TorneoDTO.buildDTOFromModel(torneo), username, curr.getEloRating(), curr.getMontePremi());
+        return nuovoIscritto;
+    }
+
+
 }
 

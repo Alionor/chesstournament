@@ -1,5 +1,7 @@
 package it.prova.chesstournament.service.torneo;
 
+import it.prova.chesstournament.dto.UtenteImportoDTO;
+import it.prova.chesstournament.dto.UtenteIscrittoDTO;
 import it.prova.chesstournament.model.Torneo;
 import java.util.List;
 
@@ -20,5 +22,15 @@ public interface TorneoService {
     Torneo findTorneoByDescrizioneAndEloMinimo(String denominazione, Integer eloMinimo);
 
     boolean existsTorneoByDescrizioneAndEloMinimo(String denominazione, Integer eloMinimo);
+
+    UtenteImportoDTO calcolaMontePremi(Double importo);
+
+    Torneo getLastTorneoAttivo();
+
+    void disiscrizioneDaTorneo();
+
+    List<Torneo> listaTorneiPerDenominazione(String denominazione);
+
+    UtenteIscrittoDTO iscrizione(Long id);
 
     }

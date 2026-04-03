@@ -127,7 +127,7 @@ public class TorneoDTO {
     public static TorneoDTO buildDTOFromModel(Torneo torneoModel) {
         TorneoDTO result = new TorneoDTO(torneoModel.getId(), torneoModel.getDenominazione(), torneoModel.getDataCreazione(),
                 torneoModel.getStatoTorneo(), torneoModel.getEloMinimo(), torneoModel.getQuotaIscrizione(), torneoModel.getMaxGiocatori());
-        if (torneoModel.getUtenteCreazione() != null) UtenteDTONoTorneo.buildDTOFromModel(torneoModel.getUtenteCreazione());
+        if (torneoModel.getUtenteCreazione() != null) result.setUtenteCreazione(UtenteDTONoTorneo.buildDTOFromModel(torneoModel.getUtenteCreazione()));
         if (torneoModel.getPartecipanti() != null && !torneoModel.getPartecipanti().isEmpty())
             result.setPartecipanti(torneoModel.getPartecipanti().stream()
                     .map(utente -> UtenteDTONoTorneo.buildDTOFromModel(utente))
